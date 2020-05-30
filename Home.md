@@ -8,7 +8,8 @@ Whether running locally or on PMACS, this pipeline assumes a specific organizati
 
 Log into PMACS and create the basic organization structure for your project.
 
-```# Log into PMACS with your username and password. Enter an interactive node.
+```
+# Log into PMACS with your username and password. Enter an interactive node.
 $ ssh USERNAME@consign.pmacs.upenn.edu. 
 $ bsub -Is bash. 
 
@@ -18,7 +19,8 @@ $ cd ../../project/arjunrajlab/.
 # Create the basic organization structure for your project.  
 $ mkdir PROJECT/. 
 $ mkdir PROJECT/repo. 
-$ mkdir PROJECT/repo/SubmissionScripts. ```
+$ mkdir PROJECT/repo/SubmissionScripts.
+```
 
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq data from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
