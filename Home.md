@@ -24,9 +24,13 @@ $ mkdir PROJECT/repo/SubmissionScripts.
 
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq data from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
-Basespace generated this: 
+Basespace generated this:  
+ 
 [[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/basespace_default_organization.jpg]]
 
+this pipeline expects a legacy basespace file structure that looks like this:  
+
+[[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/fastq_organization.jpg]]
 
 Step one can be run using python 2.7 (not tested using python 3). In addition, it requires the following python packages: 
 * Biopython (https://biopython.org/)
