@@ -23,15 +23,23 @@ $ mkdir PROJECT/repo/SubmissionScripts.
 ```
 
 # Step Zero
-When downloading your sequencing data from BaseSpace, you may find that the fastq data from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
+When downloading your sequencing data from BaseSpace, you may find that the fastq files from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
 Basespace generated this:  
  
 [[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/basespace_default_organization.jpg]]
 
-this pipeline expects a legacy basespace file structure that looks like this:  
+However, this pipeline expects a file structure that looks like this:  
 
 [[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/fastq_organization.jpg]]
 
+To reorganize your fastq files, run the script reorganizeBaseSpaceOutput.py. This can be run locally or on PMACS, and requires the Using the example data, this would look something like the following: 
+```
+# -n, --names: Option to specify one or more sample names. If specified, will use this name to find directories containing FASTQ files from each lane and move these files to new directory 'name'.
+
+$ python stepZeroReorganizeBasespaceFiles/reorganizeBaseSpaceOutput.py PATH_TO_TIME_MACHINE_DIRECTORY/example_data/*** 
+```
+
+# Step One
 Step one can be run using python 2.7 (not tested using python 3). In addition, it requires the following python packages: 
 * Biopython (https://biopython.org/)
 * regex (not the standard python 2 regex, https://pypi.org/project/regex/ or https://anaconda.org/conda-forge/regex)
