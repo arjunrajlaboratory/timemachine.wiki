@@ -2,7 +2,7 @@ This repository contains scripts for counting Rewind (aka time machine) barcodes
 
 # Create basic organization structure.
 
-We typically run step one on PMACS to parallelize barcode detection/counting for multiple samples. To upload your data to PMACS you can use the rsync terminal command or an FTP program such as Cyberduck or Filezilla (see file transfer instructions [here](https://hpcwiki.pmacs.upenn.edu/wiki/index.php/HPC:Login) for examples). 
+We typically run step one on the PMACS HPC to parallelize barcode detection/counting for multiple samples. To upload your data to PMACS you can use the rsync terminal command or an FTP program such as Cyberduck or Filezilla (see file transfer instructions [here](https://hpcwiki.pmacs.upenn.edu/wiki/index.php/HPC:Login) for examples). 
 
 Whether running locally or on PMACS, this pipeline assumes a specific organization structure (based on RajLabSeqTools), diagrammed below. In addition, for members of the Raj lab, note the following: 1) projects go into the arjunrajlab folder, 2) every project has its own repo folder, 3) projects may contain multiple experiments, 4) every sequencing run should be listed as its own experiment. These steps will prevent accidental overwriting of data.
 
