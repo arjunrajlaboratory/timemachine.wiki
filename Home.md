@@ -15,7 +15,7 @@ $ bsub -Is bash.
 # You will begin in /home/USERNAME. Navigate to /project/arjunrajlab/.  
 $ cd ../../project/arjunrajlab/. 
 
-# Create the basic organization structure for your project.  `
+# Create the basic organization structure for your project.  
 $ mkdir PROJECT/. 
 $ mkdir PROJECT/repo. 
 $ mkdir PROJECT/repo/SubmissionScripts. ```
