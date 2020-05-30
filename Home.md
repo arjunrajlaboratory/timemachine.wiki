@@ -2,23 +2,23 @@ This repository contains scripts for counting Rewind (aka time machine) barcodes
 
 # Create basic organization structure.
 
-We typically run step one on PMACS to parallelize barcode detection/counting for multiple samples. To upload your data to PMACS you can use the rsync terminal command or an FTP program such as Cyberduck or Filezilla (see file transfer instructions here https://hpcwiki.pmacs.upenn.edu/wiki/index.php/HPC:Login for examples). 
+We typically run step one on PMACS to parallelize barcode detection/counting for multiple samples. To upload your data to PMACS you can use the rsync terminal command or an FTP program such as Cyberduck or Filezilla (see file transfer instructions [here](https://hpcwiki.pmacs.upenn.edu/wiki/index.php/HPC:Login) for examples). 
 
 Whether running locally or on PMACS, this pipeline assumes a specific organization structure (based on RajLabSeqTools), diagrammed below. In addition, for members of the Raj lab, note the following: 1) projects go into the arjunrajlab folder, 2) every project has its own repo folder, 3) projects may contain multiple experiments, 4) every sequencing run should be listed as its own experiment. These steps will prevent accidental overwriting of data.
 
 Log into PMACS and create the basic organization structure for your project.
 
-`# Log into PMACS with your username and password. Enter an interactive node.  `
-`$ ssh USERNAME@consign.pmacs.upenn.edu. `
-`$ bsub -Is bash. `
+```# Log into PMACS with your username and password. Enter an interactive node.
+$ ssh USERNAME@consign.pmacs.upenn.edu. 
+$ bsub -Is bash. 
 
-`# You will begin in /home/USERNAME. Navigate to /project/arjunrajlab/.  `
-`$ cd ../../project/arjunrajlab/. `
+# You will begin in /home/USERNAME. Navigate to /project/arjunrajlab/.  
+$ cd ../../project/arjunrajlab/. 
 
-`# Create the basic organization structure for your project.  `
-`$ mkdir PROJECT/. `
-`$ mkdir PROJECT/repo. `
-`$ mkdir PROJECT/repo/SubmissionScripts. `
+# Create the basic organization structure for your project.  `
+$ mkdir PROJECT/. 
+$ mkdir PROJECT/repo. 
+$ mkdir PROJECT/repo/SubmissionScripts. ```
 
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq data from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
