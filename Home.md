@@ -25,7 +25,7 @@ $ mkdir PROJECT/repo/SubmissionScripts.
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq data from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
 Basespace generated this: 
-![](imagesForWiki/basespace_default_organization.jpg)
+[[imagesForWiki/basespace_default_organization.png]]
 
 
 Step one can be run using python 2.7 (not tested using python 3). In addition, it requires the following python packages: 
