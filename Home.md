@@ -41,10 +41,13 @@ $ python stepZeroReorganizeBasespaceFiles/reorganizeBaseSpaceOutput.py PATH_TO_T
 ```
 
 # Step One
-Step one can be run using python 2.7 (not tested using python 3). In addition, it requires the following python packages: 
+Step one can be run using python 2.7 (not tested using python 3) and requires the following python packages: 
 * Biopython (https://biopython.org/)
 * regex (not the standard python 2 regex, https://pypi.org/project/regex/ or https://anaconda.org/conda-forge/regex)
 * numpy (https://numpy.org/)
+
+On PMACS, you may need to use a python virtual environment (https://hpcwiki.pmacs.upenn.edu/index.php/HPC:Python) or conda (https://docs.conda.io/en/latest/miniconda.html) to install these python packages. To 
+
 
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
 
