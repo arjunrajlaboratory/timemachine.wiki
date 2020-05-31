@@ -22,6 +22,7 @@ $ cd /project/arjunrajlab/.
 $ mkdir PROJECT/. 
 $ mkdir PROJECT/repo. 
 $ mkdir PROJECT/repo/SubmissionScripts.
+$ mkdir PROJECT/repo/Experiment Name/raw.
 ```
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq files from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
@@ -39,16 +40,35 @@ To reorganize your fastq files, run the script reorganizeBaseSpaceOutput.py. Thi
 
 $ python stepZeroReorganizeBasespaceFiles/reorganizeBaseSpaceOutput.py PATH_TO_TIME_MACHINE_DIRECTORY/example_data/*** 
 ```
-
+Now copy all sample directories into PROJECT/repo/Experiment Name/raw/ as diagrammed above.
+ 
 # Step One
-Step one can be run using python 2.7 (not tested using python 3) and requires the following python packages: 
+Step uses python 2.7 (not tested using python 3) and requires the following python packages: 
 * Biopython (https://biopython.org/)
 * regex (not the standard python 2 regex, https://pypi.org/project/regex/ or https://anaconda.org/conda-forge/regex)
 * numpy (https://numpy.org/)
 
-On PMACS, you may need to use a python virtual environment (https://hpcwiki.pmacs.upenn.edu/index.php/HPC:Python) or conda (https://docs.conda.io/en/latest/miniconda.html) to install these python packages. To 
+On PMACS, you may use a python virtual environment (https://hpcwiki.pmacs.upenn.edu/index.php/HPC:Python) or conda (https://docs.conda.io/en/latest/miniconda.html) to install these python packages. To create a python virtual environment and add the python executable to your PATH, run the following:
+```
+# If not already, enter interactive node
+$ bsub -Is bash
+# You can load any version of python 2.7 available on PMACS. Below loads version 2.7.9. To see available modules type module avail 
+$ module load python/2.7.9
+$ virtualenv $HOME/my-python-2.7.9 --system-site-packages #This will create a directory called my-python-2.7.9 in your home directory. 
+$ source $HOME/my-python-2.7.9/bin/activate
+```
+You can now install python packages using pip. 
+```
+$ pip install regex #needed for stepOne
+$ pip install pandas #needed for stepThree
+$ pip install python-Levenshtein  #needed for stepThree
 
+#If running on PMACS, biopython and numpy should already be installed. Otherwise,
+$ pip install numpy
+$ pip install biopython
+```
 
+# Step Two
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
 
 
