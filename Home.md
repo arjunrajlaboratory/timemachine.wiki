@@ -68,6 +68,13 @@ $ pip install python-Levenshtein  #needed for stepThree
 $ pip install numpy
 $ pip install biopython
 ```
+## Create the stagger file
+If using our original Rewind vector and primers for library prep, then your sequencing templates will all contain the same sequence of DNA used for PCR priming. Unfortunately, on Illumina instruments, if all sequencing templates contain the same nucleotides at the same positions, this can create errors during sequencing or fail the run entirely. 
+
+
+At the beginning of each sequencing read is the portion of the Rewind vector used for priming during library preparation. Since 
+The separate primers used for barcode library preparation include a variable number of extra bases that stagger the reads during sequencing
+## Run allExtractBarcodes.py
 
 # Step Two
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
