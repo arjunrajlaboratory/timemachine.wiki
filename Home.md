@@ -6,6 +6,7 @@ This pipeline assumes a specific organization structure (based on RajLabSeqTools
 
 [[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/pmacs_organization.jpg]]
 
+The blue rectangles represent directories that you need to create. The red rectangles are directories created by running this pipeline.  
 
 For members of the Rajlab, log into PMACS and create the basic organization structure for your project.
 
@@ -15,7 +16,7 @@ $ ssh USERNAME@consign.pmacs.upenn.edu.
 $ bsub -Is bash. 
 
 # You will begin in /home/USERNAME. Navigate to /project/arjunrajlab/.  
-$ cd ../../project/arjunrajlab/. 
+$ cd /project/arjunrajlab/. 
 
 # Create the basic organization structure for your project.  
 $ mkdir PROJECT/. 
