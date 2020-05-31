@@ -1,12 +1,13 @@
-This repository contains scripts for counting Rewind (aka time machine) barcodes and designing RNA FISH probes targeting the barcodes. The expected input are fastq files (single-end reads). The output from step one is a table containing the barcodes identified in the fastq files and their counts as well as some record keeping files. Step two combines barcodes with similar sequences and sums together their counts. Finally, step three designs RNA FISH probes targeting the most abundant barcodes for use in Rewind. 
+This repository contains scripts for counting Rewind (aka time machine) barcodes and designing RNA FISH probes targeting these barcodes. The input for this pipeline are fastq files (single-end reads). The output from step one is a table containing the barcodes identified in the fastq files and their counts (as well as some record keeping files). Step two then combines barcodes with similar sequences and sums together their counts. Finally, step three designs RNA FISH probes targeting the most abundant barcodes for use in Rewind. 
 
-# Create basic organization structure.
+# Create organization structure.
 
-We typically run step one on the PMACS HPC to parallelize barcode detection/counting for multiple samples. To upload your data to PMACS you can use the rsync terminal command or an FTP program such as Cyberduck or Filezilla (see file transfer instructions [here](https://hpcwiki.pmacs.upenn.edu/wiki/index.php/HPC:Login) for examples). 
+This pipeline assumes a specific organization structure (based on RajLabSeqTools), diagrammed below. In addition, for members of the Raj lab running this pipeline on PMACS, note the following: 1) projects go into the arjunrajlab folder, 2) every project has its own repo folder, 3) projects may contain multiple experiments, 4) every sequencing run should be listed as its own experiment. These steps will prevent accidental overwriting of data.
 
-Whether running locally or on PMACS, this pipeline assumes a specific organization structure (based on RajLabSeqTools), diagrammed below. In addition, for members of the Raj lab, note the following: 1) projects go into the arjunrajlab folder, 2) every project has its own repo folder, 3) projects may contain multiple experiments, 4) every sequencing run should be listed as its own experiment. These steps will prevent accidental overwriting of data.
+[[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/pmacs_organization.jpg]]
 
-Log into PMACS and create the basic organization structure for your project.
+
+For members of the Rajlab, log into PMACS and create the basic organization structure for your project.
 
 ```
 # Log into PMACS with your username and password. Enter an interactive node.
@@ -21,11 +22,10 @@ $ mkdir PROJECT/.
 $ mkdir PROJECT/repo. 
 $ mkdir PROJECT/repo/SubmissionScripts.
 ```
-
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq files from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
-Basespace generated this:  
- 
+Basespace generated this:
+
 [[https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/basespace_default_organization.jpg]]
 
 However, this pipeline expects a file structure that looks like this:  
@@ -47,4 +47,4 @@ Step one can be run using python 2.7 (not tested using python 3). In addition, i
 
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
 
-***
+
