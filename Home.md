@@ -22,7 +22,7 @@ $ cd /project/arjunrajlab/.
 $ mkdir PROJECT/. 
 $ mkdir PROJECT/repo. 
 $ mkdir PROJECT/repo/SubmissionScripts.
-$ mkdir PROJECT/repo/Experiment Name/raw.
+$ mkdir PROJECT/repo/Experiment name/raw.
 ```
 # Step Zero
 When downloading your sequencing data from BaseSpace, you may find that the fastq files from separate lanes of the same demultiplexed sample are located in separate directories. i.e.
@@ -40,9 +40,10 @@ To reorganize your fastq files, run the script reorganizeBaseSpaceOutput.py. Thi
 
 $ python stepZeroReorganizeBasespaceFiles/reorganizeBaseSpaceOutput.py PATH_TO_TIME_MACHINE_DIRECTORY/example_data/*** 
 ```
-Now copy all sample directories into PROJECT/repo/Experiment Name/raw/ as diagrammed above.
+Now copy all sample directories into PROJECT/repo/Experiment name/raw/ as diagrammed above.
  
 # Step One
+## Set up
 Step uses python 2.7 (not tested using python 3) and requires the following python packages: 
 * Biopython (https://biopython.org/)
 * regex (not the standard python 2 regex, https://pypi.org/project/regex/ or https://anaconda.org/conda-forge/regex)
