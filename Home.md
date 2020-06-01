@@ -69,7 +69,9 @@ $ pip install numpy
 $ pip install biopython
 ```
 ## Create the stagger file
-If using our original Rewind vector and primers for library prep, then your sequencing templates will all contain the same sequence of DNA used for PCR priming. Unfortunately, on Illumina instruments, if all sequencing templates contain the same nucleotides at the same positions, this can create errors during sequencing or fail the run entirely. 
+If using our original Rewind vector and primers for library prep, then your sequencing templates will all contain the same sequence of DNA used for PCR priming. Unfortunately, on Illumina instruments, if all sequencing templates contain the same nucleotides at the same positions, this can create errors during sequencing or fail the run entirely. To mitigate this issue, each primer contains a different number of extra bases to stagger the primer region during sequencing (see ***)
+
+
 
 
 At the beginning of each sequencing read is the portion of the Rewind vector used for priming during library preparation. Since 
