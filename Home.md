@@ -84,7 +84,6 @@ $ source $HOME/my-python-2.7.9/bin/activate
 
 Run allExtractBarcodes.py. This will extract barcodes from the FASTQ files resulting in several tables with the extracted barcodes and counts for either reads or UMIs. Note the following command line options:
 
-```
 "-r", "--includeReads": If specified, output additional tables with barcodes and only read counts or UMI counts. Otherwise outputs only one table with both counts. Ben recommends including this flag. 
 
 "--check_vector": Option to check vector sequence before or on both sides of the barcode sequence. Default = "both". Choices = ["both", "before"]. IMPORTANT! If your sequencing run had ≥ 150 cycles, you probably want to specify "both". Otherwise, if your sequencing run had <150 cycles, you want to specify "before" and a length parameter below.   
