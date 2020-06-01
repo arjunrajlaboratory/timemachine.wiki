@@ -90,9 +90,9 @@ Run allExtractBarcodes.py. This will extract barcodes from the FASTQ files resul
 
 "-l", "--length": If --check_vector before is specified, input the number of barcode bases you expect your reads to cover. This can be calculated as: Number of cycles - 28 - maximum stagger length. Ben typically subtracts a few extra bases to trim the last few base calls which may be of lower quality. For a 75 cycle read, Ben specifies a length of 40.
 
-# "-Q", "--minPhred": Reads with 5 or more bases below this phred score in the primer binding site will not be count. Default = "14".
+"-Q", "--minPhred": Reads with 5 or more bases below this phred score in the primer binding site will not be count. Default = "14".
 
-# "-e", "--excludedReads": If specified, output txt.gz files containing reads excluded from the UMI and count files.
+"-e", "--excludedReads": If specified, output txt.gz files containing reads excluded from the UMI and count files.
 
 Command for running allExtractBarcodes.py on example data. 
 ```
