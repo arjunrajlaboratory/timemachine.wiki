@@ -69,15 +69,39 @@ $ pip install numpy
 $ pip install biopython
 ```
 ## Create the stagger file
-If using our original Rewind vector and primers for library prep, then your sequencing templates will all contain the same sequence of DNA used for PCR priming. Unfortunately, on Illumina instruments, if all sequencing templates contain the same nucleotides at the same positions, this can create errors during sequencing or fail the run entirely. To mitigate this issue, each primer contains a different number of extra bases to stagger the primer region during sequencing (see ***)
+If using our original Rewind vector and primers for library prep, then your sequencing templates will all contain the same sequence of DNA used for PCR priming. Unfortunately, on Illumina instruments, if all sequencing templates contain the same nucleotides at the same positions, this can create errors during sequencing or fail the run entirely. To mitigate this issue, each primer contains a different number of extra bases to stagger the primer region during sequencing (see [timeMachineVectorPrimers.csv](https://github.com/arjunrajlaboratory/timemachine/blob/master/timeMachineVectorPrimers.csv))
 
+Based on which primers were used, we recommend specifying the number of "stagger" bases expected for each sample in a stagger file (see *** for an example). Otherwise, the default is to assume 0 stagger bases which may lead to reads containing true barcodes being filtered out and not counted in step 1. Upload your staggerfile into your EXPERIMENT directory (e.g. /project/arjunrajlab/PROJECT/repo/EXPERIMENT/)
 
-
-
-At the beginning of each sequencing read is the portion of the Rewind vector used for priming during library preparation. Since 
-The separate primers used for barcode library preparation include a variable number of extra bases that stagger the reads during sequencing
 ## Run allExtractBarcodes.py
+If not already activated, load a virtual environment for Python.
+```
+# Load virtual environment for Python 2.
+$ bsub -Is bash
+$ virtualenv $HOME/my-python-2.7.9 --system-site-packages
+$ source $HOME/my-python-2.7.9/bin/activate
+```
 
+Run allExtractBarcodes.py. This will extract barcodes from the FASTQ files resulting in several tables with the extracted barcodes and counts for either reads or UMIs. Note the following command line options:
+
+```
+"-r", "--includeReads": If specified, output additional tables with barcodes and only read counts or UMI counts. Otherwise outputs only one table with both counts. Ben recommends including this flag. 
+
+"--check_vector": Option to check vector sequence before or on both sides of the barcode sequence. Default = "both". Choices = ["both", "before"]. IMPORTANT! If your sequencing run had ≥ 150 cycles, you probably want to specify "both". Otherwise, if your sequencing run had <150 cycles, you want to specify "before" and a length parameter below.   
+
+"-l", "--length": If --check_vector before is specified, input the number of barcode bases you expect your reads to cover. This can be calculated as: Number of cycles - 28 - maximum stagger length. Ben typically subtracts a few extra bases to trim the last few base calls which may be of lower quality. For a 75 cycle read, Ben specifies a length of 40.
+
+# "-Q", "--minPhred": Reads with 5 or more bases below this phred score in the primer binding site will not be count. Default = "14".
+
+# "-e", "--excludedReads": If specified, output txt.gz files containing reads excluded from the UMI and count files.
+
+Command for running allExtractBarcodes.py on example data. 
+```
+$ python <path to allExtractBarcodes.py> EXPERIMENT/ --staggerFile <name of staggerfile.csv>
+```
+
+
+Check .stdout file for number of reads excluded based on missing vector sequences and consider changing parameters. Check sequences with high counts against LentiEFS GFP M20_A2 vector in case you had an error in cloning/sequencing.
 # Step Two
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
 
