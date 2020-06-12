@@ -96,7 +96,7 @@ Run allExtractBarcodes.py. This will extract barcodes from the FASTQ files resul
 
 Command for running allExtractBarcodes.py on example data. 
 ```
-$ python <path to allExtractBarcodes.py> EXPERIMENT/ --staggerFile <name of staggerfile.csv>
+$ python <path to allExtractBarcodes.py> exampleData/ --staggerFile TM5staggerList.csv -r --check_vector both -e
 ```
 
 
@@ -104,4 +104,13 @@ Check .stdout file for number of reads excluded based on missing vector sequence
 # Step Two
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
 
+Add starcode to PATH. Example below includes the path to Ben's installation of starcode after the ":". Replace it with the path to your installation of starcode. 
+```
+$ PATH=$PATH:/home/bemert/code/starcode/
+```
 
+
+Command for running allSubmitStarcode.py on example data. 
+```
+$ python barcodeAnalysisScripts/stepTwoRunStarcode/allSubmitStarcode.py exampleData/ -d 8 --check_vector both -c UMIs
+```
