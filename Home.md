@@ -44,7 +44,7 @@ Now copy all sample directories into PROJECT/repo/Experiment name/raw/ as diagra
  
 # Step One
 ## Set up
-Step uses python 2.7 (not tested using python 3) and requires the following python packages: 
+Step one uses python 2.7 (not tested using python 3) and requires the following python packages: 
 * Biopython (https://biopython.org/)
 * regex (not the standard python 2 regex, https://pypi.org/project/regex/ or https://anaconda.org/conda-forge/regex)
 * numpy (https://numpy.org/)
@@ -102,13 +102,29 @@ $ python <path to allExtractBarcodes.py> exampleData/ --staggerFile TM5staggerLi
 
 You can check the .stdout file for the number of sequences reads with and without a detected barcode. If barcodes were not detected in a large number of reads, consider adjusting the parameters above. Also, consider manually checking the most abundant barcodes sequences (highest counts) for alignment to the [LentiEFS_GFP_M20_A2 vector](https://github.com/arjunrajlaboratory/timemachine/blob/master/lentiefs_gfp_m20_0mismatch_a2.fasta) in case there was an error in cloning/sequencing.
 # Step Two
-Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
+## Set up
+To reduce the number of spurious barcodes we recommend collapsing barcodes with highly similar sequences using the software Starcode (PMID: ,https://github.com/gui11aume/starcode).
 
-Add starcode to PATH. Example below includes the path to Ben's installation of starcode after the ":". Replace it with the path to your installation of starcode. 
+Empirically, 
+
+Download and compile [Starcode](https://github.com/gui11aume/starcode) then upload the software to your PMACS account. 
+
+If not already, enter an interactive node on PMACS and start your python virtual environment as described above. 
+
+Add Starcode to your PATH. The example command below includes the path to Ben's installation of starcode after the ":". Replace it with the path to your installation of starcode. 
 ```
 $ PATH=$PATH:/home/bemert/code/starcode/
 ```
 
+Run allSubmitStarcode.py. This will ***. Note the following command line options:
+
+"-d", "--distance": Specify the edit distance for collapsing barcode sequences. Default = 8.
+
+"--check_vector": Option to check vector sequence before or on both sides of the barcode sequence. Default = "both". Choices = ["both", "before"]. IMPORTANT! If your sequencing run had ≥ 150 cycles, you probably want to specify "both". Otherwise, if your sequencing run had <150 cycles, you want to specify "before" and a length parameter below.
+
+"-c", "--countType": Specify whether to collapse the barcode read counts table or the barcode UMI counts table. Default = "Reads". Choices = ["Reads", "UMIs"].
+
+"-r", "--clusterRatio": Starcode will only collapse similar barcodes if the ratio of their counts is greater than this specified value. The default is 5 
 
 Command for running allSubmitStarcode.py on example data. 
 ```
