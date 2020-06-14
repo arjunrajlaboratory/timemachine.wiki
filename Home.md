@@ -100,7 +100,7 @@ $ python <path to allExtractBarcodes.py> exampleData/ --staggerFile TM5staggerLi
 ```
 
 
-You can check the .stdout file for the number of sequences reads with and without a detected barcode. If barcodes were not detected in a large number of reads, consider adjusting the parameters above. Also, consider manually checking the most abundant barcodes sequences (highest counts) for alignment to the [LentiEFS_GFP_M20_A2 vector](lentiefs_gfp_m20_0mismatch_a2.fasta) in case there was an error in cloning/sequencing.
+You can check the .stdout file for the number of sequences reads with and without a detected barcode. If barcodes were not detected in a large number of reads, consider adjusting the parameters above. Also, consider manually checking the most abundant barcodes sequences (highest counts) for alignment to the [LentiEFS_GFP_M20_A2 vector](https://github.com/arjunrajlaboratory/timemachine/blob/master/lentiefs_gfp_m20_0mismatch_a2.fasta) in case there was an error in cloning/sequencing.
 # Step Two
 Step two requires installation of Starcode (https://github.com/gui11aume/starcode).
 
