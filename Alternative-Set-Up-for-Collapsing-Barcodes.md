@@ -61,7 +61,7 @@ If run correctly, in /project/arjunrajlab/projectDirectory/experimentDirectory/A
 
 Additionally, Step Three will run starcode on different lengths of the 150bp barcodes: 30bp, 40bp, and 50bp. Choosing what length to use for downstream analysis will involve running your own version of the code after running starcode to make the Levenshtein distance distributions to ensure you are sufficiently collapsing similar barcodes but not over collapsing distinct barcodes (i.e., choose the longest barcode length you can where the bump near 0 disappears).  
 
-To run Step Three, navigating to where you put the stepThree.sh script and run it as below. Step Three was designed to run in Python version 2.7.9. You will need the following packages for this script: subprocess (3.5.3), numpy (1.15.2), and pandas (0.23.4). Some may already be installed on PMACS. To check, run the following code and check the list of installed packages.
+Step Three was designed to run in Python version 2.7.9. You will need the following packages for this script: subprocess (3.5.3), numpy (1.15.2), and pandas (0.23.4). Some may already be installed on PMACS. To check, run the following code and check the list of installed packages.
 
 ```
 $ module load python/2.7.9
@@ -74,7 +74,7 @@ If you need to install a package you are missing, you can run the following code
 $ pip install packageName==versionNum
 ```
 
-Before you run the script, open it and make sure you update the inputDirectory, outputDirectory, and PATH variables for your own file paths.
+You will only need to check the installed packages once. If you have already done so, you can load Python version 2.7.9 and navigate to where you put the stepThree.sh script and run it as below. Before you run the script, open it and make sure you update the inputDirectory, outputDirectory, and PATH variables for your own file paths.
 
 ```
 $ module load python/2.7.9
