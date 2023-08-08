@@ -45,6 +45,7 @@ If you need to install a specific version of a package, you can run the followin
 $ install.packages("remotes")
 $ require(remotes)
 $ install_version("packageName", version = "versionNum")
+```
 
 You will only need to check the installed packages once. If you have already done so, you can load R version 3.6.3 and directly move into the conversion step by navigating to where you put the gDNA_BCSeq_PipelineConversion.R script as below. Before you run the script, open it and make sure you update the homeDirectory and outputDirectory variables for your own file paths.
 
@@ -60,9 +61,23 @@ If run correctly, in /project/arjunrajlab/projectDirectory/experimentDirectory/A
 
 Additionally, Step Three will run starcode on different lengths of the 150bp barcodes: 30bp, 40bp, and 50bp. Choosing what length to use for downstream analysis will involve running your own version of the code after running starcode to make the Levenshtein distance distributions to ensure you are sufficiently collapsing similar barcodes but not over collapsing distinct barcodes (i.e., choose the longest barcode length you can where the bump near 0 disappears).  
 
-To run Step Three, navigating to where you put the stepThree.sh script and run it as below. Before you run the script, open it and make sure you update the inputDirectory, outputDirectory, and PATH variables for your own file paths.
+To run Step Three, navigating to where you put the stepThree.sh script and run it as below. Step Three was designed to run in Python version 2.7.9. You will need the following packages for this script: subprocess (3.5.3), numpy (1.15.2), and pandas (0.23.4). Some may already be installed on PMACS. To check, run the following code and check the list of installed packages.
 
 ```
+$ module load python/2.7.9
+$ pip list
+```
+
+If you need to install a package you are missing, you can run the following code and specify the package name and version number.
+
+```
+$ pip install packageName==versionNum
+```
+
+Before you run the script, open it and make sure you update the inputDirectory, outputDirectory, and PATH variables for your own file paths.
+
+```
+$ module load python/2.7.9
 $ cd /project/arjunrajlab/projectDirectory/experimentDirectory/SubmissionScripts/stepTwo
 $ bsub -n 16 -M 300000 -R "span[hosts=1] rusage [mem=300000]" -o ./output.o < stepThree.sh
 ```
