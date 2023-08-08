@@ -47,6 +47,8 @@ $ cd /project/arjunrajlab/projectDirectory/experimentDirectory/SubmissionScripts
 $ bsub -n 16 -M 250000 -R "span[hosts=1] rusage [mem=250000]" -o ./output.o -e ./output.e Rscript gDNA_BCSeq_PipelineConversion.R
 ```
 
+![](https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/stepTwoSampleOutput.png)
+
 If run correctly, in /project/arjunrajlab/projectDirectory/experimentDirectory/Analysis/stepTwo/ you should have the following files. There is a pdf showing the distribution of Levenshtein distances between 3 random samplings of 1000 barcodes from your samples. The next step will collapse barcodes with a maximum Levenshtein distance of 8, so the bump you may see near 0 should disappear after running starcode. 
 
 Additionally, Step Three will run starcode on different lengths of the 150bp barcodes: 30bp, 40bp, and 50bp. Choosing what length to use for downstream analysis will involve running your own version of the code after running starcode to make the Levenshtein distance distributions to ensure you are sufficiently collapsing similar barcodes but not over collapsing distinct barcodes (i.e., choose the longest barcode length you can where the bump near 0 disappears).  
@@ -57,5 +59,7 @@ To run Step Three, navigating to where you put the stepThree.sh script and run i
 $ cd /project/arjunrajlab/projectDirectory/experimentDirectory/SubmissionScripts/stepTwo
 $ bsub -n 16 -M 300000 -R "span[hosts=1] rusage [mem=300000]" -o ./output.o < stepThree.sh
 ```
+
+![](https://github.com/arjunrajlaboratory/timemachine/blob/master/imagesForWiki/stepThreeSampleOutput.png)
 
 If run correctly, in /project/arjunrajlab/projectDirectory/experimentDirectory/Analysis/stepThree/ you should have the following files. The file named stepThreeStarcodeShavedReads.txt has the collapsed barcodes for each barcode length as well as the original barcodes and is usually what we input into R for downstream analyses.
