@@ -2,10 +2,10 @@ Previously, our pipeline collapsed barcodes with similar sequences using starcod
 
 We have since updated Step Two to enable collapsing barcodes across all of the samples being compared, resulting in more accurate results for measuring barcode overlap. This is done with a conversion step in R which enables the output of Step One of our DNA barcode-seq pipeline to be plugged into Step Three of our 10X barcode-seq pipeline.
 
-Download and compile starcode and upload the software to your PMACs account as described above. If not already, enter an interactive node on PMACS and start your Python virtual environment as described above. Add starcode to your PATH. The example command below includes the path to Ben's installation of starcode after the ":". Replace it with the path to your installation of starcode.
+Download and compile starcode and upload the software to your PMACs account as described above. If not already, enter an interactive node on PMACS and start your Python virtual environment as described above. Add starcode to your PATH. The example command below includes the path to a user's installation of starcode after the ":". Replace it with the path to your installation of starcode.
 
 ```
-$ PATH=$PATH:/home/bemert/code/starcode/
+$ PATH=$PATH:/home/username/code/starcode/
 ```
 
 The following steps can be run locally if desired, what is covered here is running it on PMACS. Navigate to your experimentDirectory as shown below. Move the folders within the allSampleBarcodeCollapsingSteps directory into a new directory named SubmissionScripts in your experimentDirectory.
