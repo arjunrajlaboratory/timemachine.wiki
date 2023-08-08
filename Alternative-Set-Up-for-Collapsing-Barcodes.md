@@ -25,7 +25,7 @@ $ mkdir stepTwo
 $ mkdir stepThree
 ```
 
-This script was designed to run in R version 3.6.3. You will need the following packages for this script: stringdist, gridExtra, tidyverse, spgs. Some may already be installed on PMACS. To check, load an interactive R session and run the following code for each package.
+This script was designed to run in R version 3.6.3. You will need the following packages for this script: stringdist (0.9.6.3), gridExtra (2.3), tidyverse (2.0.0), spgs (1.0-3). The full session info is available in the file R_3.6.3_sessionInfo.txt in the allSampleBarcodeCollapsingSteps directory for troubleshooting. Some may already be installed on PMACS. To check, load an interactive R session and run the following code for each package.
 
 ```
 $ module load R/3.6.3
@@ -38,6 +38,13 @@ If loading any of the packages fails, install the package but running the follow
 ```
 $ install.packages(“packageName”)
 ```
+
+If you need to install a specific version of a package, you can run the following code using the remotes package.
+
+```
+$ install.packages("remotes")
+$ require(remotes)
+$ install_version("packageName", version = "versionNum")
 
 You will only need to check the installed packages once. If you have already done so, you can load R version 3.6.3 and directly move into the conversion step by navigating to where you put the gDNA_BCSeq_PipelineConversion.R script as below. Before you run the script, open it and make sure you update the homeDirectory and outputDirectory variables for your own file paths.
 
