@@ -78,7 +78,7 @@ You will only need to check the installed packages once. If you have already don
 
 ```
 $ module load python/2.7.9
-$ cd /project/arjunrajlab/projectDirectory/experimentDirectory/SubmissionScripts/stepTwo
+$ cd /project/arjunrajlab/projectDirectory/experimentDirectory/SubmissionScripts/stepThree
 $ bsub -n 16 -M 300000 -R "span[hosts=1] rusage [mem=300000]" -o ./output.o < stepThree.sh
 ```
 
